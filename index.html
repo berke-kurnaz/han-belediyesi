@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Han Belediyesi | Berke Kurnaz</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0a192f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+
+<div id="page-loader"><div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status"></div></div>
+
+<div id="public-site">
+    <div id="layout-navbar"></div>
+
+    <main id="homePage">
+        <div id="mainSlider" class="carousel slide carousel-fade" data-bs-ride="carousel">
+            <div class="carousel-inner" id="sliderItems"></div>
+            <button class="carousel-control-prev" data-bs-target="#mainSlider" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+            <button class="carousel-control-next" data-bs-target="#mainSlider" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+        </div>
+
+        <div class="container my-5">
+            <div class="row g-4 mb-5">
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white card-hover mb-5">
+                        <div class="row g-0 align-items-center">
+                            <div class="col-md-4">
+                                <img id="home-baskan-img" src="" class="img-fluid w-100 object-fit-cover" style="height: 100%; min-height: 230px;" loading="lazy" alt="Başkan">
+                            </div>
+                            <div class="col-md-8 p-4">
+                                <h6 class="text-gold fw-bold mb-1 small" data-i18n="mayor_subtitle">BELEDİYE BAŞKANIMIZ</h6>
+                                <h3 class="fw-bold mb-2" id="home-baskan-name"></h3>
+                                <p class="text-muted" id="home-baskan-msg"></p>
+                                <button class="btn btn-mayor-bio btn-sm rounded-pill px-4 py-2 mt-2" onclick="showPage('baskan')"><span data-i18n="btn_bio">Biyografi & Mesaj</span> <i class="fas fa-arrow-right ms-1"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-4 border-start border-4 border-primary ps-3">
+                        <h4 class="fw-bold mb-0" data-i18n="title_news">Haber & Duyurular</h4>
+                        <button class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="showPage('arsiv')" id="btn_see_all"><span data-i18n="btn_all">Tümünü Gör</span> <i class="fas fa-arrow-right ms-1"></i></button>
+                    </div>
+                    <div class="row g-3" id="view-duyuru-list"></div>
+                </div>
+
+                <div class="col-lg-4 d-flex flex-column gap-4">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-4 border-start border-4 border-gold ps-3">
+                            <h4 class="fw-bold mb-0" data-i18n="title_notices">Resmi İlanlar</h4>
+                            <button class="btn btn-sm btn-outline-warning text-dark rounded-pill px-3" onclick="showPage('arsiv')" id="btn_archive"><span data-i18n="btn_archive">Arşiv</span> <i class="fas fa-archive ms-1"></i></button>
+                        </div>
+                        <div id="view-ilan-list" class="list-group list-group-flush rounded-4 shadow-sm border bg-white"></div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm rounded-4 w-100 overflow-hidden">
+                        <div class="card-header bg-primary text-white fw-bold text-center py-2" data-i18n="bus_title">Otobüs Saatleri</div>
+                        <div class="card-body p-0">
+                            <table class="table table-striped table-hover mb-0 text-center small">
+                                <thead class="table-light">
+                                    <tr><th data-i18n="route">Güzergah</th><th data-i18n="time">Saat</th></tr>
+                                </thead>
+                                <tbody id="view-home-ulasim"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <a href="https://www.estram.com.tr/sayfalar.php?sayfalar_id=4" target="_blank" class="btn d-flex flex-column justify-content-center align-items-center rounded-4 shadow-sm border-0 text-decoration-none py-3" style="background: linear-gradient(135deg, #fd7e14, #d35400); transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+                        <i class="fas fa-credit-card fa-2x mb-2 text-white"></i>
+                        <span class="fw-bold fs-5 text-white" data-i18n="btn_eskart">ESKART Yükle</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="d-flex justify-content-between align-items-center mb-4 border-start border-4 border-danger ps-3">
+                        <h4 class="fw-bold mb-0" data-i18n="title_videos">Belediyemizden Videolar</h4>
+                        <button class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="showPage('videolar')"><span data-i18n="btn_all_videos">Tüm Videolar</span> <i class="fas fa-play-circle ms-1"></i></button>
+                    </div>
+                    <div class="row g-4" id="view-video-list"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section id="arsivPage" class="container py-5 d-none">
+        <h2 class="fw-bold mb-5" id="archive_main_title"><span data-i18n="archive_t1">Haber ve İlan</span> <span class="text-gold" data-i18n="archive_t2">Arşivi</span></h2>
+        <ul class="nav nav-pills mb-4 justify-content-center" id="arsivTab" role="tablist">
+            <li class="nav-item"><button class="nav-link active rounded-pill px-4" data-bs-toggle="pill" data-bs-target="#tab-haberler" type="button" data-i18n="tab_news">Tüm Haberler</button></li>
+            <li class="nav-item ms-2"><button class="nav-link rounded-pill px-4" data-bs-toggle="pill" data-bs-target="#tab-ilanlar" type="button" data-i18n="tab_notices">Tüm İlanlar</button></li>
+        </ul>
+        <div class="tab-content" id="arsivTabContent">
+            <div class="tab-pane fade show active" id="tab-haberler">
+                <div class="row g-4" id="view-arsiv-duyuru-list"></div>
+                <div id="pag-duyuru" class="mt-5"></div>
+            </div>
+            <div class="tab-pane fade" id="tab-ilanlar">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="list-group shadow-sm rounded-4 border" id="view-arsiv-ilan-list"></div>
+                        <div id="pag-ilan" class="mt-5"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="fotoArsivPage" class="container py-5 d-none">
+        <div class="text-center mb-5">
+            <h6 class="text-gold fw-bold small" data-i18n="logo_han">HAN</h6>
+            <h2 class="fw-bold" data-i18n="photo_archive_title">Fotoğraf Arşivi</h2>
+            <p class="text-muted" data-i18n="photo_archive_desc">Belediyemizin tüm etkinlik ve tarih kareleri.</p>
+        </div>
+        <div class="row g-4" id="view-fotoarsiv-list"></div>
+        <div id="pag-galeri" class="mt-5"></div>
+    </section>
+
+    <section id="videolarPage" class="container py-5 d-none">
+        <div class="text-center mb-5">
+            <h6 class="text-danger fw-bold small" data-i18n="logo_han">HAN</h6>
+            <h2 class="fw-bold" data-i18n="videos_main_title">Video Galeri</h2>
+            <p class="text-muted" data-i18n="videos_desc">Belediyemizin tüm etkinlik ve tanıtım videoları.</p>
+        </div>
+        <div class="row g-4" id="view-all-video-list"></div>
+        <div id="pag-video" class="mt-5"></div>
+    </section>
+
+    <section id="ulasimPage" class="container py-5 d-none">
+        <div class="text-center mb-5">
+            <h6 class="text-primary fw-bold small" data-i18n="logo_han">HAN</h6>
+            <h2 class="fw-bold" data-i18n="nav_transport">Ulaşım</h2>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                    <div class="card-header bg-primary text-white fw-bold text-center py-3 fs-5" data-i18n="bus_title">Otobüs Saatleri</div>
+                    <div class="card-body p-0">
+                        <table class="table table-striped table-hover mb-0 text-center fs-5">
+                            <thead class="table-light">
+                                <tr><th data-i18n="route" class="py-3">Güzergah</th><th data-i18n="time" class="py-3">Saat</th><th class="py-3">Açıklama</th></tr>
+                            </thead>
+                            <tbody id="view-page-ulasim"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="hanPage" class="container py-5 d-none">
+        <h2 class="fw-bold mb-5 text-center" id="about_main"><span data-i18n="about_t1">Han</span> <span class="text-gold" data-i18n="about_t2">Hakkında</span></h2>
+        <div class="row g-5 align-items-center">
+            <div class="col-md-6">
+                <p class="lead fw-bold text-dark" data-i18n="about_desc">Han, Eskişehir ilinin bir ilçesidir ve İç Anadolu Bölgesi'nde yer alır. Tarihi dokusu ve sakin yaşamıyla bilinir.</p>
+                <p class="text-muted lh-lg" data-i18n="about_desc2">Doğal güzellikleri ve tarihi kalıntılarıyla ziyaretçilerine eşsiz bir deneyim sunan Han, kültürel mirasına sahip çıkarak geleceğe güvenle bakmaktadır.</p>
+            </div>
+            <div class="col-md-6"><img src="https://images.unsplash.com/photo-1596395819057-e37f55a8516b?auto=format&fit=crop&w=800" class="img-fluid rounded-4 shadow-lg w-100" style="height: 350px; object-fit: cover;"></div>
+        </div>
+    </section>
+
+    <section id="tarihcePage" class="container py-5 d-none">
+        <h2 class="fw-bold text-center mb-5" id="history_main"><span data-i18n="history_t1">Han</span> <span class="text-gold" data-i18n="history_t2">Tarihçesi</span></h2>
+        <div class="row g-5 align-items-center">
+            <div class="col-md-6"><img src="https://images.unsplash.com/photo-1590073844006-33379778ae09?auto=format&fit=crop&w=800" class="img-fluid rounded-4 shadow-lg w-100" style="height: 350px; object-fit: cover;"></div>
+            <div class="col-md-6">
+                <p class="lead fw-bold text-dark" data-i18n="history_desc1">Han, Antik Çağ'da Frigya Epictetus olarak bilinen bölgenin sınırları içindedir.</p>
+                <p class="text-muted lh-lg" data-i18n="history_desc2">Osmanlı döneminde İpek Yolu üzerinde stratejik bir konaklama noktası olmuş, adını da burada inşa edilen görkemli "Han"dan almıştır.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projelerPage" class="container py-5 d-none">
+        <h2 class="fw-bold mb-5" id="projects_main"><span data-i18n="projects_t1">Belediye</span> <span class="text-gold" data-i18n="projects_t2">Projelerimiz</span></h2>
+        <div class="row g-4" id="view-proje-list"></div>
+    </section>
+
+    <section id="tourismPage" class="container py-5 d-none">
+        <div class="text-center mb-5">
+            <h6 class="text-gold fw-bold small" data-i18n="tourism_sub">DISCOVER HAN</h6>
+            <h2 class="fw-bold"><span data-i18n="tourism_t1">Tourism</span> <span class="text-gold" data-i18n="tourism_t2">in Han</span></h2>
+            <p class="text-muted" data-i18n="tourism_desc">Explore the historical and natural beauties of our district.</p>
+        </div>
+        <div class="row g-5 align-items-center mb-5">
+            <div class="col-md-6"><img src="https://picsum.photos/seed/yeralti/800/500" class="img-fluid rounded-4 shadow-lg w-100" style="object-fit: cover; height: 300px;"></div>
+            <div class="col-md-6">
+                <h3 class="fw-bold text-dark mb-3" data-i18n="tourism_p1_title">Han Underground City</h3>
+                <p class="text-muted lh-lg" data-i18n="tourism_p1_desc">One of the most fascinating underground settlements in the region, the Han Underground City carries the traces of ancient lives carved into the rocks.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="baskanPage" class="container py-5 d-none">
+        <div class="row g-5 align-items-center">
+            <div class="col-md-4"><img id="full-baskan-img" src="" class="img-fluid rounded-4 shadow w-100"></div>
+            <div class="col-md-8">
+                <h6 class="text-gold fw-bold small" data-i18n="mayor_page_sub">T.C. HAN BELEDİYE BAŞKANI</h6>
+                <h1 class="fw-bold mb-4" id="full-baskan-name"></h1>
+                <div id="full-baskan-bio" class="lh-lg text-muted"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kadroPage" class="container py-5 d-none">
+        <div class="text-center mb-5">
+            <h6 class="text-gold fw-bold small" data-i18n="team_sub">T.C. HAN BELEDİYESİ</h6>
+            <h2 class="fw-bold" id="team_main"><span data-i18n="team_t1">İdari</span> <span class="text-gold" data-i18n="team_t2">Kadromuz</span></h2>
+        </div>
+        <div class="row g-4 text-center justify-content-center mb-5 pb-4" id="view-kadro-list"></div>
+        <div class="text-center mt-5 mb-5 pt-5 border-top border-secondary">
+            <h2 class="fw-bold" id="council_main"><span data-i18n="council_t1">Belediye</span> <span class="text-primary" data-i18n="council_t2">Encümenleri</span></h2>
+        </div>
+        <div class="row g-4 text-center justify-content-center" id="view-encumen-list"></div>
+    </section>
+
+    <section id="muhtarPage" class="container py-5 d-none">
+        <div class="container text-center">
+            <h2 class="fw-bold mb-5" id="mukhtar_main"><span data-i18n="mukhtar_t1">Mahalle</span> <span class="text-gold" data-i18n="mukhtar_t2">Muhtarlarımız</span></h2>
+            <div class="row g-4" id="view-muhtar-list"></div>
+        </div>
+    </section>
+    
+    <section id="iletisimPage" class="container py-5 d-none">
+        <h2 class="fw-bold mb-5" id="contact_main"><span data-i18n="contact_t1">Bize</span> <span class="text-gold" data-i18n="contact_t2">Ulaşın</span></h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="bg-white p-4 rounded-4 shadow-sm border-top border-4 border-gold h-100">
+                    <h5 class="fw-bold" data-i18n="contact_info_title">İletişim Bilgileri</h5>
+                    <p class="small mt-3"><span data-i18n="contact_addr">Adres:</span> Cumhuriyet Mah. Belediye Cad. No:1 Han/Esk.</p>
+                    <p class="small"><span data-i18n="contact_tel">Tel:</span> 0222 621 20 20</p>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div class="bg-white p-4 rounded-4 shadow-sm">
+                    <input type="text" class="form-control mb-2" data-i18n-placeholder="form_name" placeholder="Ad Soyad">
+                    <textarea class="form-control mb-3" rows="4" data-i18n-placeholder="form_msg" placeholder="Mesajınız"></textarea>
+                    <button class="btn btn-dark w-100 py-2" data-i18n="btn_send">Mesaj Gönder</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <section id="gallerySection" class="bg-white py-5 d-none">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4 border-start border-4 border-gold ps-3">
+                <h4 class="fw-bold mb-0" id="gallery_main"><span data-i18n="gallery_t1">Foto</span> <span class="text-gold" data-i18n="gallery_t2">Galerisi</span></h4>
+                <button class="btn btn-sm btn-outline-warning text-dark rounded-pill px-3" onclick="showPage('fotoArsiv')"><span data-i18n="btn_all_photos">Tüm Fotoğraflar</span> <i class="fas fa-images ms-1"></i></button>
+            </div>
+            <div class="row g-3" id="view-gallery-list"></div>
+        </div>
+    </section>
+
+    <div class="modal fade" id="detailModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header border-bottom-0 pb-0 mt-2 px-4">
+                    <span class="badge bg-primary" id="detailModalLabel">Kategori</span>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 pt-3 text-center">
+                    <h3 class="fw-bold mb-3 text-start" id="detailModalTitle">Başlık</h3>
+                    <p class="text-muted small mb-4 text-start"><i class="far fa-calendar-alt me-2"></i><span id="detailModalDate">Tarih</span></p>
+                    <img id="detailModalImg" src="" class="img-fluid rounded-4 mb-4 w-100 modal-img-preview" style="max-height: 500px; object-fit: contain; background-color: #f0f2f5; display: none;">
+                    <div id="detailModalContent" class="lh-lg text-dark text-start"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="layout-footer"></div>
+</div>
+
+<div id="layout-admin"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js\app.js"></script>
+</body>
+</html>

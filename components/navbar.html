@@ -1,0 +1,48 @@
+<nav class="navbar navbar-expand-lg sticky-top shadow-sm">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" onclick="showPage('home')" style="cursor:pointer">
+            <img src="https://www.han.bel.tr//images/logox150.png" height="55" alt="Han Logo">
+            <div class="ms-2"><span class="fw-bold text-primary" data-i18n="logo_han">HAN</span> <span style="color:var(--gold)" data-i18n="logo_bel">BELEDİYESİ</span></div>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item"><a class="nav-link px-3" onclick="showPage('home')" data-i18n="nav_home">Anasayfa</a></li>
+                
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle px-3" href="#" data-bs-toggle="dropdown" data-i18n="nav_district">İlçemiz</a>
+                    <ul class="dropdown-menu shadow">
+                        <li><a class="dropdown-item" onclick="showPage('han')" data-i18n="nav_about">Han Hakkında</a></li>
+                        <li><a class="dropdown-item" onclick="showPage('tarihce')" data-i18n="nav_history">Tarihçe</a></li>
+                        <li><a class="dropdown-item" onclick="showPage('ulasim')" data-i18n="nav_transport">Ulaşım</a></li>
+                    </ul>
+                </li>
+                
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle px-3" href="#" data-bs-toggle="dropdown" data-i18n="nav_muni">Belediye</a>
+                    <ul class="dropdown-menu shadow">
+                        <li><a class="dropdown-item" onclick="showPage('baskan')" data-i18n="nav_mayor">Belediye Başkanı</a></li>
+                        <li><a class="dropdown-item" onclick="showPage('kadro')" data-i18n="nav_team">Kadromuz</a></li>
+                    </ul>
+                </li>
+                
+                <li class="nav-item" id="nav-item-projects"><a class="nav-link px-3" onclick="showPage('projeler')" data-i18n="nav_projects">Projelerimiz</a></li>
+                <li class="nav-item" id="nav-item-mukhtars"><a class="nav-link px-3" onclick="showPage('muhtar')" data-i18n="nav_mukhtars">Muhtarlıklar</a></li>
+                <li class="nav-item" id="nav-item-tourism" style="display: none;"><a class="nav-link px-3" onclick="showPage('tourism')" data-i18n="nav_tourism">Tourism</a></li>
+                <li class="nav-item"><a class="nav-link px-3" onclick="showPage('iletisim')" data-i18n="nav_contact">İletişim</a></li>
+                
+                <li class="nav-item dropdown ms-2">
+                    <a class="nav-link dropdown-toggle btn btn-sm border rounded-pill px-3 py-1" href="#" data-bs-toggle="dropdown" id="langSelector">
+                        <i class="fas fa-globe me-1"></i> TR
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end shadow" style="min-width: auto;">
+                        <li><a class="dropdown-item small" onclick="setLanguage('tr')">🇹🇷 Türkçe</a></li>
+                        <li><a class="dropdown-item small" onclick="setLanguage('en')">🇬🇧 English</a></li>
+                    </ul>
+                </li>
+
+                <button class="btn btn-outline-dark rounded-pill ms-3 shadow-sm" data-bs-toggle="modal" data-bs-target="#adminLoginModal"><i class="fas fa-user-shield"></i></button>
+            </ul>
+        </div>
+    </div>
+</nav>
